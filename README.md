@@ -15,13 +15,51 @@ El objetivo es transformar datos de ventas, productos y proveedores en informaci
 
 ## Modelo de datos
 
-La base de datos está organizada en cuatro tablas relacionadas:
+La base de datos utiliza un modelo relacional compuesto por cuatro tablas:
 
-- **Productos:** información de los productos, categorías, precios y proveedores.
-- **Proveedores:** información de los proveedores.
-- **Ventas:** registro de las operaciones comerciales.
-- **Detalle de venta:** detalle de los productos y cantidades correspondientes a cada venta.
+- **Proveedores:** almacena la información de los proveedores.
+- **Productos:** contiene los productos comercializados, sus categorías, precios y proveedor asociado.
+- **Ventas:** registra las operaciones comerciales y sus métodos de pago.
+- **Detalle de venta:** relaciona los productos con cada venta, registrando cantidades y precios unitarios.
 
+### Diagrama entidad-relación
+
+```mermaid
+erDiagram
+    PROVEEDORES ||--o{ PRODUCTOS : suministra
+    PRODUCTOS ||--o{ DETALLE_VENTA : aparece_en
+    VENTAS ||--|{ DETALLE_VENTA : contiene
+
+    PROVEEDORES {
+        integer id_proveedor PK
+        varchar nombre
+    }
+
+    PRODUCTOS {
+        integer id_producto PK
+        varchar nombre
+        varchar categoria
+        integer id_proveedor FK
+        numeric precio_compra
+        numeric precio_venta
+        date fecha_vencimiento
+    }
+
+    VENTAS {
+        integer id_venta PK
+        date fecha
+        varchar metodo_pago
+    }
+
+    DETALLE_VENTA {
+        integer id_venta PK, FK
+        integer id_producto PK, FK
+        integer cantidad
+        numeric precio_unitario
+    }
+```
+
+La tabla `detalle_venta` posee una clave primaria compuesta por `id_venta` e `id_producto`, además de claves foráneas que la vinculan con las tablas `ventas` y `productos`.
 ## Análisis realizados
 
 Se desarrollaron consultas SQL para analizar:
