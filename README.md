@@ -83,7 +83,19 @@ Se desarrollaron consultas SQL para analizar:
 
 ## Estructura del repositorio
 
-- `analizador_ventas_consultas.sql`: consultas SQL utilizadas para el análisis.
+```text
+analizador-ventas-comercio/
+│
+├── database/
+│   └── analizador_ventas_comercio.sql
+│
+├── README.md
+│
+└── analizador_ventas_consultas.sql
+```
+
+- `database/analizador_ventas_comercio.sql`: estructura de la base de datos, relaciones y datos de ejemplo.
+- `analizador_ventas_consultas.sql`: consultas SQL para el análisis comercial.
 
 ## Consideraciones
 
